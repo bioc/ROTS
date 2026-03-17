@@ -86,6 +86,7 @@
 	\item{data}{the expression data matrix.}
 	\item{B}{the number of bootstrap and permutation resamplings.}
 	\item{d}{the value of the optimized ROTS-statistic for each feature.}
+	\item{logfc}{the corresponding fold changes in log2 scale.}
 	\item{pvalue}{the corresponding pvalues.}
 	\item{FDR}{the corresponding FDR-values.}
 	\item{a1}{the optimized parameter a1.}
@@ -93,6 +94,8 @@
 	\item{k}{the optimized top list size.}
 	\item{R}{the optimized reproducibility value.}
 	\item{Z}{the optimized reproducibility Z-score.}
+	\item{ztable}{the full reproducibility table.}
+	\item{cl}{the sample grouping.}
 
 	\code{print} prints the optimized parameters a1 and a2, the optimized
 	top list size and the corresponding reproducibility values.
