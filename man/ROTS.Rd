@@ -28,7 +28,7 @@
 		The samples are expected to be in the same order in both groups.}
 	\item{seed}{An integer seed for the random number generator.}
 	\item{a1, a2}{Non-negative parameters. See details section for further information.}
-	\item{log}{A logical (deafult TRUE) indicating whether input data is log2 scaled.
+	\item{log}{A logical (default TRUE) indicating whether input data is log2 scaled.
 		This information is only used to calculate log fold change.}
 	\item{progress}{A logical indicating if additional progress bars are shown.}
 	\item{verbose}{A logical indicating if messages are shown.}
@@ -119,7 +119,7 @@
 
 \seealso{ \code{\link{affySpikeIn}} }
 \examples{
-## ROTS-statistic for the Affymetrix spike-in data. 
+## ROTS statistic for the Affymetrix spike-in data. 
 rots.out <- ROTS(data = affySpikeIn, groups = c(rep(0,5), rep(1,5)),
     B = 100, K = 500 , seed = 1234)
 ## Summary of the ROTS results.
