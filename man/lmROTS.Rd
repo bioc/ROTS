@@ -4,7 +4,7 @@
 
 \description{
 	Calculates the reproducibility-optimized test statistic (ROTS) for
-	ranking genes in order of evidence for differential expression using
+	ranking features (e.g. genes) in order of evidence for differential expression using
 	linear model
 }
 
@@ -17,7 +17,7 @@
   \item{formula}{A string representing a formula that follows the \code{lm}
     syntax.}
 	\item{data}{A numeric data matrix in which rows correspond
-		to genes and columns correspond to samples.}
+		to features and columns correspond to samples.}
 	\item{metadata}{A numeric data matrix in which rows correspond
 		to samples and columns correspond to explanatory variables.}
 	\item{B}{An integer specifying the number of bootstrap and permutation
@@ -32,7 +32,7 @@
 }
 
 \details{The reproducibility-optimization procedure ROTS enables the
-	selection of a suitable gene ranking statistic directly from the given
+	selection of a suitable feature ranking statistic directly from the given
 	dataset. This function allows the use of linear models as a basis
 	for reproducibility-optimization procedure.
 }
@@ -42,8 +42,8 @@
   of ROTS results for each of the variables in the formula. They contain the
   following components:
 	
-	\item{d}{the value of the optimized ROTS-statistic for each gene.}
-  \item{coef}{coefficients of the model for each gene.}
+	\item{d}{the value of the optimized ROTS-statistic for each feature.}
+  \item{coef}{coefficients of the model for each feature.}
 	\item{pvalue}{the corresponding pvalues.}
 	\item{FDR}{the corresponding FDR-values.}
 	\item{a1}{the optimized parameter a1.}

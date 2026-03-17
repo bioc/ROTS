@@ -6,7 +6,7 @@
 
 \description{
 	Calculates the reproducibility-optimized test statistic
-	(ROTS) for ranking genes in order of evidence for differential
+	(ROTS) for ranking features (e.g. genes) in order of evidence for differential
 	expression in two-group or multi-group comparisons.
 }
 
@@ -18,7 +18,7 @@
 
 \arguments{
 	\item{data}{A numeric data matrix or an ExpressionSet instance, in which rows correspond
-		to genes and columns correspond to samples.}
+		to features and columns correspond to samples.}
 	\item{groups}{A vector indicating the sample groups.}
 	\item{B}{An integer specifying the number of bootstrap and permutation
 		resamplings (default 1000).}
@@ -38,17 +38,17 @@
 }
 
 \details{ The reproducibility-optimization procedure ROTS enables the
-	selection of a suitable gene ranking statistic directly from the given
+	selection of a suitable feature ranking statistic directly from the given
 	dataset. In two-group comparisons, the statistic is optimized among a family of t-type
 	statistics d = m/(a1+a2*s), where m is the absolute difference between
 	the group averages, s is the pooled standard error, and a1 and a2 are
 	the non-negative parameters to be optimized. Two special cases of this
 	family are the ordinary t-statistic (a1=0, a2=1) and the signal
 	log-ratio (a1=1, a2=0). The optimality is defined in terms of maximal
-	overlap of top-ranked genes in group-preserving bootstrap datasets.
+	overlap of top-ranked features in group-preserving bootstrap datasets.
 	Importantly, besides the group labels, no a priori information about
 	the properties of the data is required and no fixed cutoff for the
-	gene rankings needs to be specified.  For more details about the
+	feature rankings needs to be specified.  For more details about the
 	reproducibility-optimization procedure, see Elo et al. (2008).
   
   The user is given the option to adjust the largest top list size
@@ -75,7 +75,7 @@
 	optimization is	performed but the statistic and FDR-values are
 	calculated for the given parameters. The false discovery rate (FDR)
 	for the optimized test statistic is calculated by permuting the sample
-	labels. The results for all the genes can be obtained by setting the
+	labels. The results for all the features can be obtained by setting the
 	FDR cutoff to 1.
 }
 
@@ -85,7 +85,7 @@
 	
 	\item{data}{the expression data matrix.}
 	\item{B}{the number of bootstrap and permutation resamplings.}
-	\item{d}{the value of the optimized ROTS-statistic for each gene.}
+	\item{d}{the value of the optimized ROTS-statistic for each feature.}
 	\item{pvalue}{the corresponding pvalues.}
 	\item{FDR}{the corresponding FDR-values.}
 	\item{a1}{the optimized parameter a1.}
@@ -101,8 +101,8 @@
 	\code{fdr} and \code{num.genes} are not specified, then the optimized
 	parameters a1 and a2, the optimized top list size and the
 	corresponding reproducibility values are shown. If \code{fdr} or
-	\code{num.genes} is specified, then also the gene-specific information
-	is shown for the genes at the specified FDR-level or top list size,
+	\code{num.genes} is specified, then also the feaature-specific information
+	is shown for the features at the specified FDR-level or top list size,
 	respectively.
 }
 
