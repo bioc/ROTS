@@ -29,10 +29,14 @@ plot.ROTS <- function(x, type="reproducibility", fdr=0.05, labels=FALSE, ...) {
   }
   
   # Heatmap
-  if(type=="heatmap" & length(de)>0) {
-    try({
-      heatmap(as.matrix(x$data[de,]), scale="row", col=colorRampPalette(c("blue","white","red"))(512), ...)
-    },silent=TRUE)
+  if(type=="heatmap") {
+    tryCatch({
+        heatmap(as.matrix(x$data[de,]), scale="row", col=colorRampPalette(c("blue","white","red"))(512), ...)
+      },
+      error = function(e) {
+        print("Heatmap could not be plotted. Please check your data and FDR threshold.")
+      }
+    )
   }
   
   # MA plot
