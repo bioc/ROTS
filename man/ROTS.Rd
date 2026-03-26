@@ -19,7 +19,8 @@
 \arguments{
 	\item{data}{A numeric data matrix or an ExpressionSet instance, in which rows correspond
 		to features and columns correspond to samples.}
-	\item{groups}{A vector indicating the sample groups.}
+	\item{groups}{An integer vector or a character vector indicating the sample groups. 
+		Larger integer or alphabetically latter string indicates control group.}
 	\item{B}{An integer specifying the number of bootstrap and permutation
 		resamplings (default 1000).}
 	\item{K}{An integer indicating the largest top list size considered. If no value is given,
@@ -104,7 +105,7 @@
 	\code{fdr} and \code{num.genes} are not specified, then the optimized
 	parameters a1 and a2, the optimized top list size and the
 	corresponding reproducibility values are shown. If \code{fdr} or
-	\code{num.genes} is specified, then also the feaature-specific information
+	\code{num.genes} is specified, then also the feature-specific information
 	is shown for the features at the specified FDR-level or top list size,
 	respectively.
 }
