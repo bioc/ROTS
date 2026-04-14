@@ -22,7 +22,7 @@ ROTS: Reproducibility Optimized Test Statistic
 
 \author{Fatemeh Seyednasrollah, Tomi Suomi, Laura L. Elo}
 
-\date{March 3, 2016}
+\date{April 14, 2026}
 
 \setlength\parindent{0pt}
 \begin{document}
@@ -39,7 +39,7 @@ ROTS: Reproducibility Optimized Test Statistic
 
 \section{Introduction}
 
-Differential expression testing is perhaps the most common approach among current omics analysies. Reproducibility optimized test statistic (ROTS) aims to rank genomic features of interest (such as genes, proteins and transcripts) in order of evidence for differential expression in two-group comparisons. Initially, ROTS was developed to test differential expression in microarray studies (Elo 2008). However, the general design of the algorithm supports the utility of the method in proteomics and count-based technologies like RNA-seq and single cell datasets (Seyednasrollah et al. 2015, Pursiheimo et al. 2015). ROTS is a data adaptive method which can optimize its parameters based on intrinsic features of input data. Also, the method aims to solve the common problem of small sample size through a resampling procedure.\\[1em]
+Differential expression testing is perhaps the most common approach among current omics analysies. Reproducibility optimized test statistic (ROTS) aims to rank genomic features of interest (such as genes, proteins and transcripts) in order of evidence for differential expression. Initially, ROTS was developed to test differential expression in microarray studies (Elo 2008). However, the general design of the algorithm supports the utility of the method in proteomics and count-based technologies like RNA-seq and single cell datasets (Seyednasrollah et al. 2015, Pursiheimo et al. 2015). ROTS is a data adaptive method which can optimize its parameters based on intrinsic features of input data. Also, the method aims to solve the common problem of small sample size through a resampling procedure.\\[1em]
 
 The ROTS statistic is optimized among a family of \textit{t-type} statistics
 $d = r/(\alpha_1 + \alpha_2 \times s)$, where $r$ is the absolute difference between the group averages $\left|\bar{x_1} - \bar{x_2}\right|$, $s$ is the pooled standard error, and $\alpha_1$ and $\alpha_2$ are the non-negative parameters to be optimized. Two special cases of this family are the ordinary \textit{t-statistic} $(\alpha_1 = 0, \alpha_2 = 1)$ and the signal log-ratio $(\alpha_1 = 1, \alpha_2 = 0)$.\\[1em]
@@ -62,7 +62,7 @@ The optimal statistic is determined by maximizing the reproducibility Z-score:
 Z_k\left(d_\alpha\right) = \frac{R_k\left(d_\alpha\right) - R_k^0\left(d_\alpha\right)}{s_k\left(d_\alpha\right)}
 \end{equation}
 
-over a dence lattice $\alpha_1 \in [0, 0.01, . . . , 5]$ , $\alpha_2 \in \left\{0, 1\right\}$, $k \in \left\{1, 2, . . . , G\right\}$. Here, $R_k\left(d_\alpha\right)$ is the observed reproducibility at top list size $k$, $R_k^0\left(d_\alpha\right)$ is the corresponding reproducibility in randomized datasets (permuted over samples), $s_k\left(d_\alpha\right)$ is the standard deviation of the bootstrap distribution, and $G$ is the total number of genes/proteins in the data. Reproducibility is defined as the average overlap of $k$ top-ranked features over pairs of bootstrapped datasets. \\[1em]
+over a dence lattice $\alpha_1 \in [0, 0.01, . . . , 5]$ , $\alpha_2 \in \left\{0, 1\right\}$, $k \in \left\{1, 2, . . . , G\right\}$. Here, $R_k\left(d_\alpha\right)$ is the observed reproducibility at top list size $k$, $R_k^0\left(d_\alpha\right)$ is the corresponding reproducibility in randomized datasets (permuted over samples), $s_k\left(d_\alpha\right)$ is the standard deviation of the bootstrap distribution, and $G$ is the total number of features (e.g. genes) in the data. Reproducibility is defined as the average overlap of $k$ top-ranked features over pairs of bootstrapped datasets. \\[1em]
 
 In two-group comparisons, ROTS optimizes the reproducibility of top-ranked features in group-preserving bootstrap datasets among a family of modified t-statistics, where the score $r$ is the absolute difference between the group averages and $s$ is the pooled standard error:
 \begin{equation}
@@ -95,7 +95,7 @@ For more detailed information about the ROTS algorithm, see Elo et al. (2008) an
 
 \section{Input data}
 
-ROTS expects the input data to be in form of a matrix with genomic features as rows and samples as columns. It is recommended to use normalized data as the input for ROTS. The matrix can be either of integer numbers, e.g. for RNA-seq and single cells, or float numbers, e.g. microarray intensities. 
+ROTS expects the input data to be in form of a matrix with genomic features as rows and samples as columns. It is recommended to use normalized data as the input for ROTS. The matrix can be either of integer numbers, e.g. for RNA-seq and single cells, or floating-point numbers, e.g. microarray intensities. 
 
 \section{Preprocessing}
 
@@ -138,16 +138,53 @@ summary(results, fdr = 0.05)
 \newpage
 \section{Visualization}
 
-Results can also be visualized using the standard plot command:
-
-<<volcano, fig=TRUE>>=
-plot(results, fdr = 0.05, type = "volcano")
-@
+Results can be visualized using custom methods for plot command. Available types of plots are the following: heatmap, MA plot, PCA plot, histogram of p values, reproducibility plot and volcano plot.
 
 <<heatmap, fig=TRUE>>=
 plot(results, fdr = 0.05, type = "heatmap")
 @
 
+<<ma, fig=TRUE>>=
+plot(results, fdr = 0.05, type = "ma")
+@
+
+<<pca, fig=TRUE>>=
+plot(results, fdr = 0.05, type = "pca")
+@
+
+<<pvalue, fig=TRUE>>=
+plot(results, fdr = 0.05, type = "pvalue")
+@
+
+<<volcano, fig=TRUE>>=
+plot(results, fdr = 0.05, type = "volcano")
+@
+
+\newpage
+Reproducibility plot is one of available visualization types (type = "reproducibility"). This can give valuable information on quality of both data and analysis. The following figures show how to interpret a reproducibility plot from ROTS analysis.
+
+\begin{figure}[h]
+\includegraphics{ROTS-repro1.png}
+\caption[align = 'left']{Reproducibility plot of a data set with many differentially expressed features. Optimized Z-score is larger than 2 (5.713 > 2). Also, optimized top list size is clearly smaller than the largest used top list size (k << K).}
+\label{fig:repro1}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics{ROTS-repro2.png}
+\caption[align = 'left']{Reproducibility plot of too small top list size. Here, it is not clear if optimal top list size (and in effect, optimal Z-score) was reached. It is advisable to re-run ROTS with larger value of top list size (K).}
+\label{fig:repro2}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics{ROTS-repro3.png}
+\caption[align = 'left']{Reproducibility plot of small Z-score. Optimized Z-score is smaller than 2 (1.532 < 2). This suggests that evidence for differential expression in this data set is weak.}
+\label{fig:repro3}
+\end{figure}
+
+
+
+
+\clearpage
 \section{References}
 
   Elo, L.L. et al.,

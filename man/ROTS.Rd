@@ -19,8 +19,8 @@
 \arguments{
 	\item{data}{A numeric data matrix or an ExpressionSet instance, in which rows correspond
 		to features and columns correspond to samples.}
-	\item{groups}{An integer vector or a character vector indicating the sample groups. 
-		Larger integer or alphabetically latter string indicates control group.}
+	\item{groups}{An integer vector or a character vector indicating sample groups. 
+		Largest integer or alphabetically latest string indicates control group.}
 	\item{B}{An integer specifying the number of bootstrap and permutation
 		resamplings (default 1000).}
 	\item{K}{An integer indicating the largest top list size considered. If no value is given,
