@@ -1,3 +1,4 @@
+
 %\VignetteIndexEntry{ROTS: Reproducibility Optimized Test Statistic}
 %\VignetteDepends{ROTS}
 %\VignetteKeywords{Preprocessing, statistics}
@@ -5,6 +6,7 @@
 \documentclass{article}
 \usepackage{cite, hyperref}
 \usepackage{graphicx}
+\usepackage{listings}
 
 
 \hypersetup{
@@ -25,6 +27,7 @@ ROTS: Reproducibility Optimized Test Statistic
 \date{April 14, 2026}
 
 \setlength\parindent{0pt}
+\lstset{language=R}
 \begin{document}
 \SweaveOpts{concordance=TRUE}
 \setkeys{Gin}{width=0.6\textwidth}
@@ -153,15 +156,15 @@ plot(results, fdr = 0.05, type = "pca")
 @
 
 <<pvalue, fig=TRUE>>=
-plot(results, fdr = 0.05, type = "pvalue")
+plot(results, type = "pvalue")
 @
 
 <<volcano, fig=TRUE>>=
 plot(results, fdr = 0.05, type = "volcano")
 @
 
-\newpage
-Reproducibility plot is one of available visualization types (type = "reproducibility"). This can give valuable information on quality of both data and analysis. The following figures show how to interpret a reproducibility plot from ROTS analysis.
+
+Reproducibility plot is one of available visualization types (type = "reproducibility"). This plot can give information on both data set and chosen analysis parameters. The following examples show how to interpret a reproducibility plot from ROTS analysis.
 
 \begin{figure}[h]
 \includegraphics{ROTS-repro1.png}
@@ -181,10 +184,72 @@ Reproducibility plot is one of available visualization types (type = "reproducib
 \label{fig:repro3}
 \end{figure}
 
+\clearpage
 
 
+
+
+\section{Multiple variables with linear modelling}
+
+It is possible to consider multiple variables simultaneously when testing for differential expression. This can be achieved conveniently with built-in functions lmROTS and lmeROTS. Respectively, these fit a linear regression model or a linear mixed-effects regression model which is then used as basis for reproducibility optimization.
+
+An example how to run function lmROTS:
+
+\begin{lstlisting}
+lmrots.out <- lmROTS(exprs ~ Group + Age, 
+                     data, 
+                     metadata, 
+                     B = 100, 
+                     K = 500, 
+                     seed = 1234)
+\end{lstlisting}
+
+Summary of results can be printed in similar way as with classical ROTS. The following command lists the top ranked differentially expressed features with FDR below 0.05 for each model variable:
+
+\begin{lstlisting}
+summary(lmrots.out, fdr = 0.05)
+\end{lstlisting}
+
+These results can be visualized with custom plot method. Available types are reproducibility plot, volcano plot and histogram of p values. If variable is not specified, all model variables are plotted in separate graphs.
+
+\begin{lstlisting}
+plot(lmrots.out,
+     fdr = 0.05,
+     type= "volcano",
+     labels = TRUE,
+     features = "Group")
+\end{lstlisting}
+
+Paired analysis combined with numerous variables is possible by including the pairing variable as a mixed-effects model term. Fitting of such linear mixed-effects model can be achieved by running function lmeROTS:
+
+\begin{lstlisting}
+lmerots.out <- lmeROTS(exprs ~ Group + Age + (1|Individual),
+                       data,
+                       metadata,
+                       B = 100,
+                       K = 500,
+                       seed = 1234)
+\end{lstlisting}
+
+Summarizing and plotting of lmeROTS results with custom methods work similarly as with lmROTS.
 
 \clearpage
+
+
+
+\section{Survival analysis}
+
+Cox proportional hazards model is a widely used method in survival analysis. With ROTS package, it is possible to fit Cox model to data and optimize reproducibility of the resulting Cox scores. This can be achieved conveniently by running function coxphROTS:
+
+\begin{lstlisting}
+coxphrots.out <- coxphROTS(Surv(time, event) ~ exprs,
+                           data,
+                           metadata)
+\end{lstlisting}
+
+Summarizing and visualizing results work similarly as with lmROTS and lmeROTS.
+
+
 \section{References}
 
   Elo, L.L. et al.,
