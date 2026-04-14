@@ -15,17 +15,17 @@
 
 \arguments{
   \item{formula}{A string representing a formula that follows the \code{lme4}
-    syntax.}
+    syntax. Response variable as \code{exprs}.}
   \item{data}{A numeric data matrix in which rows correspond
 		to features and columns correspond to samples.}
-	\item{metadata}{A numeric data matrix in which rows correspond
+	\item{metadata}{A data matrix in which rows correspond
 		to samples and columns correspond to explanatory variables.}
 	\item{B}{An integer specifying the number of bootstrap and permutation
 		resamplings (default 100).}
 	\item{K}{An integer indicating the largest top list size considered.
 	  If no value is given, 1/4 of the features are used.}
 	\item{seed}{An integer seed for the random number generator.}
-	\item{a1, a2}{Non-negative parameters.}
+	\item{a1, a2}{Non-negative parameters. See Details of function \code{ROTS} for further information.}
 	\item{terms}{Terms to be optimized (default all).}
 	\item{BPPARAM}{BiocParallel back-end if other than default.}
 	
