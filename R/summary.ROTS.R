@@ -51,4 +51,15 @@ function(object, fdr=NULL, num.genes=NULL, verbose=TRUE, ...){
     
     return(invisible(result))
   }
+  else{
+    # If both thresholds fdr and num.genes are unspecified, only print metrics
+    # No return value
+    cat("ROTS results:", "\n\n")
+    cat("Number of resamplings: ", object$B, "\n\n")
+    cat("a1:                    ", object$a1,"\n")
+    cat("a2:                    ", object$a2,"\n")
+    cat("Top list size:         ", object$k, "\n")
+    cat("Reproducibility value: ", object$R, "\n")
+    cat("Z-score:               ", object$Z, "\n\n")
+  }
 }
