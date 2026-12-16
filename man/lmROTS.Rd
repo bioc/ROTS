@@ -10,7 +10,7 @@
 
 \usage{
 	lmROTS(formula, data, metadata, B = 100, K = NULL, seed = NULL,
-	a1 = NULL, a2 = NULL, terms = NULL, BPPARAM = bpparam())
+	a1 = NULL, a2 = NULL, terms = NULL, B.strata = NULL, BPPARAM = bpparam())
 }
 
 \arguments{
@@ -27,6 +27,7 @@
 	\item{seed}{An integer seed for the random number generator.}
 	\item{a1, a2}{Non-negative parameters. See Details of function \code{ROTS} for further information.}
 	\item{terms}{Terms to be optimized (default all).}
+	\item{B.strata}{Stratification for sampling.}
 	\item{BPPARAM}{BiocParallel back-end if other than default.}
 	
 }

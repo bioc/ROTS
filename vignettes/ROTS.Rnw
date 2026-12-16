@@ -250,30 +250,55 @@ coxphrots.out <- coxphROTS(Surv(time, event) ~ exprs,
 Summarizing and visualizing results work similarly as with lmROTS and lmeROTS.
 
 
+\section{Customized analysis}
+
+It is also possible to feed completely custom models and optimize their reproducibility. This can be achieved by defining a function that takes data and metadata as parameters, calculates the desired statistic for each row of the data, and returns a matrix with the effect sizes in the first column and standard errors in the second column. For example, the following uses base aov for a two-group comparison:
+
+\begin{lstlisting}
+func.aov <- function(data, metadata) {
+  stat <- sapply(1:nrow(data), function(x) {
+    summary.lm(aov(data[x,] ~ metadata$group))$coefficients[2,c(1,2)]
+  })
+  cbind(stat["Estimate",], stat["Std. Error",])
+}
+rots.out <- customROTS(func.aov, data, data.meta)
+\end{lstlisting}
+
+
 \section{References}
 
-  Elo, L.L. et al.,
-  \emph{Reproducibility-optimized test statistic for ranking genes in microarray studies}.
-  IEEE/ACM transactions on computational biology and bioinformatics,
-  5, 423-431,
-  2008.
-	\\[1em]
-  Elo, L.L. et al.
-	\emph{Optimized detection of differential expression in global profiling experiments: case
-  studies in clinical transcriptomic and quantitative proteomic datasets}.
-  Briefings in bioinformatics,
-  10, 547-555,
-  2009.
-  \\[1em]
-  Seyednasrollah et al.
-  \emph{ROTS: reproducible RNA-seq biomarker detector-prognostic markers for clear cell renal cell cancer}.
-  Nucleic Acids Research,
-  2015.
-  \\[1em]
-  Pursiheimo et al.
-  \emph{Optimization of Statistical Methods Impact on Quantitative Proteomics Data}.
-  J. Proteome Res.,
-  2015.
- 
+\subsection{Methodology}
+Suomi, Tomi et al.
+\emph{ROTS: An R package for reproducibility-optimized statistical testing.}
+PLoS computational biology vol. 13,5 e1005562. 25 May. 2017, doi:10.1371/journal.pcbi.1005562
+\\[1em]
+Elo, Laura L et al.
+\emph{Reproducibility-optimized test statistic for ranking genes in microarray studies.}
+IEEE/ACM transactions on computational biology and bioinformatics vol. 5,3 (2008): 423-431. doi:10.1109/tcbb.2007.1078
+
+\subsection{Applications}
+Faux, Thomas et al.
+\emph{Differential ATAC-seq and ChIP-seq peak detection using ROTS.}
+NAR genomics and bioinformatics vol. 3,3 lqab059. 2 Jul. 2021, doi:10.1093/nargab/lqab059
+\\[1em]
+Suni, Veronika et al.
+\emph{Reproducibility-optimized detection of differential DNA methylation.}
+Epigenomics vol. 12,9 (2020): 747-755. doi:10.2217/epi-2019-0289
+\\[1em]
+Jaakkola, Maria K et al.
+\emph{Comparison of methods to detect differentially expressed genes between single-cell populations.}
+Briefings in bioinformatics vol. 18,5 (2017): 735-743. doi:10.1093/bib/bbw057
+\\[1em]
+Seyednasrollah, Fatemeh et al.
+\emph{ROTS: reproducible RNA-seq biomarker detector-prognostic markers for clear cell renal cell cancer.}
+Nucleic acids research vol. 44,1 (2016): e1. doi:10.1093/nar/gkv806
+\\[1em]
+Pursiheimo, Anna et al.
+\emph{Optimization of Statistical Methods Impact on Quantitative Proteomics Data.}
+Journal of proteome research vol. 14,10 (2015): 4118-26. doi:10.1021/acs.jproteome.5b00183
+\\[1em]
+Elo, Laura L et al.
+\emph{Optimized detection of differential expression in global profiling experiments: case studies in clinical transcriptomic and quantitative proteomic datasets.}
+Briefings in bioinformatics vol. 10,5 (2009): 547-55. doi:10.1093/bib/bbp033
 
 \end{document}
