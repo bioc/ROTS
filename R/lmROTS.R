@@ -12,7 +12,7 @@
 }
 
 # lmROTS
-`lmROTS` <- function(formula, data, metadata, B=100, K=NULL, seed=NULL, a1=NULL, a2=NULL, terms=NULL, BPPARAM=bpparam()) {
+`lmROTS` <- function(formula, data, metadata, B=100, K=NULL, seed=NULL, a1=NULL, a2=NULL, terms=NULL, B.strata=NULL, BPPARAM=bpparam()) {
   if (is(data, "ExpressionSet"))
     data <- Biobase::exprs(data)
   
@@ -26,8 +26,13 @@
   if(!is.null(seed)) {
     set.seed(seed, kind="default")
   }
-  boot <- sapply(1:B, function(x) sample(1:nrow(metadata),nrow(metadata),replace=TRUE))
-  perm <- sapply(1:B, function(x) sample(1:nrow(metadata),nrow(metadata),replace=FALSE))
+  if(!is.null(B.strata)) {
+    boot <- t(bootstrapSamples(data, 2*B, labels=B.strata, paired=FALSE))
+    perm <- t(permutatedSamples(data, 2*B, cl=B.strata))
+  } else {
+    boot <- t(bootstrapSamples(data, 2*B, labels=rep(1,nrow(metadata)), paired=FALSE))
+    perm <- t(permutatedSamples(data, 2*B, cl=rep(1,nrow(metadata))))
+  }
   
   # Original
   message("Running initial model")
@@ -42,7 +47,7 @@
   
   # Run over bootstraps
   message("Running bootstraps")
-  lm.boot <- bplapply(1:B, function(x) {
+  lm.boot <- bplapply(1:ncol(boot), function(x) {
     out <- lapply(1:nrow(data), function(i) runlm(i, formula, data[,boot[,x]], metadata[boot[,x],,drop=FALSE]))
     out[is.na(out)] <- list(rep(NA,ncol(lm.original)))
     out <- do.call("rbind",out)
@@ -53,7 +58,7 @@
   
   # Run over permutations
   message("Running permutations")
-  lm.null <- bplapply(1:B, function(x) {
+  lm.null <- bplapply(1:ncol(perm), function(x) {
     out <- lapply(1:nrow(data), function(i) runlm(i, formula, data, metadata[perm[,x],,drop=FALSE]))
     out[is.na(out)] <- list(rep(NA,ncol(lm.original)))
     out <- do.call("rbind",out)
