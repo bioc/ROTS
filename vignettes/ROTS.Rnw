@@ -269,6 +269,10 @@ rots.out <- customROTS(func.aov, data, data.meta)
 
 \subsection{Methodology}
 Suomi, Tomi et al.
+\emph{ROTS 2.0: A reproducibility-driven framework for robust statistical modeling across diverse high-throughput omics study designs.}
+bioRxiv 2026.06.01.729164; doi: 10.64898/2026.06.01.729164
+\\[1em]
+Suomi, Tomi et al.
 \emph{ROTS: An R package for reproducibility-optimized statistical testing.}
 PLoS computational biology vol. 13,5 e1005562. 25 May. 2017, doi:10.1371/journal.pcbi.1005562
 \\[1em]
